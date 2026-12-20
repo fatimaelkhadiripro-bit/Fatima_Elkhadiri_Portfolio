@@ -195,6 +195,8 @@ export const embeddedProjects = [
       "Lecteur Imagerie DICOM 3.0",
       "Conteneur Docker Portable"
     ],
+    pdfReport: getUrl("docs/Rapport_Continual_Learning_Liver_Segmentation.pdf"),
+    pdfTitle: "Rapport_Continual_Learning_Liver_Segmentation.pdf",
     gallery: [
       { url: getUrl("images/liver_segmentation_prediction.png"), caption: "Résultat de Segmentation Laparoscopique du Foie : Image Originale (Vidéo Laparoscopique), Vérité Terrain (Ground Truth) & Prédiction du Modèle Deep Learning (SAM-CL / PyTorch)" }
     ]
