@@ -6,17 +6,23 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize PCB Modal Inspector
   const pcbModal = new PCBViewerModal('modal-overlay');
 
+  const getProjectUrl = (id) => `${import.meta.env.BASE_URL}projects/${id}.html`;
+
   const renderSingleProjectCard = (proj) => `
     <div class="project-card">
-      <div class="project-img-wrapper">
-        <img src="${proj.image}" alt="${proj.title}">
-        <div class="project-badge">${proj.badge}</div>
-      </div>
+      <a href="${getProjectUrl(proj.id)}" class="project-card-link">
+        <div class="project-img-wrapper">
+          <img src="${proj.image}" alt="${proj.title}">
+          <div class="project-badge">${proj.badge}</div>
+        </div>
+      </a>
       <div class="project-body">
         <div style="font-family:var(--font-mono); font-size:0.75rem; font-weight:600; color:var(--cyan-glow); margin-bottom:0.35rem; letter-spacing:0.5px;">
           ${proj.category.toUpperCase()}
         </div>
-        <h3 class="project-title">${proj.title}</h3>
+        <a href="${getProjectUrl(proj.id)}" class="project-card-link">
+          <h3 class="project-title">${proj.title}</h3>
+        </a>
         <p class="project-desc">${proj.description}</p>
         
         <div class="project-specs">
@@ -29,9 +35,9 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
 
         <div class="project-actions" style="flex-direction:column; gap:0.5rem;">
-          <button class="btn btn-primary open-pcb-btn" data-project="${proj.id}" style="width:100%; justify-content:center;">
-            📷 Galerie & Médias (${proj.gallery ? proj.gallery.length : 1})
-          </button>
+          <a href="${getProjectUrl(proj.id)}" class="btn btn-primary" style="width:100%; justify-content:center; text-decoration:none;">
+            🔍 Voir la page du projet (${proj.gallery ? proj.gallery.length : 1} média${(proj.gallery ? proj.gallery.length : 1) > 1 ? 's' : ''}) →
+          </a>
           ${proj.cadlabUrl ? `
             <a href="${proj.cadlabUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-amber" style="width:100%; justify-content:center; text-decoration:none; font-size:0.8rem;">
               🔗 Voir sur CADLAB.io
