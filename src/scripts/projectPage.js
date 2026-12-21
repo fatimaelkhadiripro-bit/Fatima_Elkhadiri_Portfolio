@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${gallery.map((item, idx) => `
               <button type="button" class="project-gallery-thumb ${idx === 0 ? 'active' : ''}" data-idx="${idx}" aria-label="Voir le média ${idx + 1}">
                 ${isMediaVideo(item.url) ? `
-                  <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:rgba(0,240,255,0.12); color:var(--cyan-glow); font-size:1.35rem;">▶</div>
+                  <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:var(--cyan-subtle); color:var(--cyan-glow); font-size:1.35rem;">▶</div>
                 ` : `
                   <img src="${item.url}" alt="${item.caption}">
                 `}

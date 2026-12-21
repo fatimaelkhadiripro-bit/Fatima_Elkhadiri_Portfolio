@@ -72,7 +72,7 @@ export class PCBViewerModal {
         ` : ''}
 
         ${proj.pdfReport ? `
-          <div style="background:rgba(245,158,11,0.06); border:1px solid rgba(245,158,11,0.25); border-radius:var(--radius-sm); padding:0.85rem 1.25rem; margin-bottom:1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <div style="background:#fffbeb; border:1px solid var(--amber-border); border-radius:var(--radius-sm); padding:0.85rem 1.25rem; margin-bottom:1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
             <div>
               <div style="font-family:var(--font-sans); font-size:0.88rem; font-weight:700; color:var(--amber-glow);">📄 RAPPORT TECHNIQUE DE PROJET DISPONIBLE</div>
               <div style="font-size:0.82rem; color:var(--text-muted);">${proj.pdfTitle}</div>
@@ -85,11 +85,11 @@ export class PCBViewerModal {
 
         <!-- Media Gallery Main Display -->
         <div style="display:flex; flex-direction:column; gap:1rem; margin-bottom:1.5rem;">
-          <div id="media-viewport" style="border:1px solid var(--border-color); border-radius:var(--radius-sm); overflow:hidden; background:#090d16; position:relative; min-height:300px; max-height:450px; display:flex; align-items:center; justify-content:center;">
+          <div id="media-viewport" style="border:1px solid var(--border-color); border-radius:var(--radius-sm); overflow:hidden; background:var(--bg-surface-soft); position:relative; min-height:300px; max-height:450px; display:flex; align-items:center; justify-content:center;">
             ${this.renderMediaElement(currentMedia)}
           </div>
           
-          <div id="gallery-caption" style="font-family:var(--font-mono); font-size:0.82rem; color:var(--text-muted); text-align:center; background:rgba(255,255,255,0.02); padding:0.6rem 1rem; border-radius:8px; border:1px solid var(--border-color);">
+          <div id="gallery-caption" style="font-family:var(--font-mono); font-size:0.82rem; color:var(--text-code); text-align:center; background:var(--bg-surface-soft); padding:0.6rem 1rem; border-radius:8px; border:1px solid var(--border-color);">
             📌 ${currentMedia.caption}
           </div>
 
@@ -97,9 +97,9 @@ export class PCBViewerModal {
           ${gallery.length > 1 ? `
             <div style="display:flex; gap:0.6rem; overflow-x:auto; padding-bottom:0.5rem;">
               ${gallery.map((item, idx) => `
-                <button class="gallery-thumb-btn ${idx === this.activeGalleryIdx ? 'active' : ''}" data-idx="${idx}" style="border:${idx === this.activeGalleryIdx ? '2px solid var(--cyan-glow)' : '1px solid var(--border-color)'}; border-radius:8px; overflow:hidden; width:85px; height:60px; flex-shrink:0; background:#090d16; cursor:pointer; padding:0; transition:all 0.2s ease; position:relative;">
+                <button class="gallery-thumb-btn ${idx === this.activeGalleryIdx ? 'active' : ''}" data-idx="${idx}" style="border:${idx === this.activeGalleryIdx ? '2px solid var(--cyan-glow)' : '1px solid var(--border-color)'}; border-radius:8px; overflow:hidden; width:85px; height:60px; flex-shrink:0; background:var(--bg-surface-soft); cursor:pointer; padding:0; transition:all 0.2s ease; position:relative;">
                   ${this.isMediaVideo(item.url) ? `
-                    <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:rgba(56,189,248,0.15); color:var(--cyan-glow); font-size:1.2rem;">▶</div>
+                    <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:var(--cyan-subtle); color:var(--cyan-glow); font-size:1.2rem;">▶</div>
                   ` : `
                     <img src="${item.url}" style="width:100%; height:100%; object-fit:cover;">
                   `}
@@ -125,7 +125,7 @@ export class PCBViewerModal {
             <h4 style="font-family:var(--font-sans); color:var(--cyan-glow); margin-bottom:0.6rem; font-size:0.9rem; font-weight:700;">SPÉCIFICATIONS TECHNIQUES:</h4>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; font-family:var(--font-mono); font-size:0.75rem;">
               ${Object.entries(proj.specs).map(([key, val]) => `
-                <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-color); padding:0.5rem 0.65rem; border-radius:6px;">
+                <div style="background:var(--bg-surface-soft); border:1px solid var(--border-color); padding:0.5rem 0.65rem; border-radius:6px;">
                   <div style="color:var(--text-dim);">${key}:</div>
                   <div style="color:var(--text-main); font-weight:600;">${val}</div>
                 </div>

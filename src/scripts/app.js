@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       return `
         <div class="project-subsection" style="display:flex; flex-direction:column; gap:1.5rem;">
-          <div style="border-left:3px solid var(--cyan-glow); padding:0.85rem 1.25rem; background:rgba(18, 30, 54, 0.4); border-radius:0 10px 10px 0; border:1px solid var(--border-color); border-left-width:3px;">
+          <div style="border-left:4px solid var(--cyan-glow); padding:0.95rem 1.35rem; background:#ffffff; border-radius:0 10px 10px 0; border:1px solid var(--border-color); border-left-width:4px; box-shadow:var(--card-shadow);">
             <h3 style="font-family:var(--font-sans); font-size:1.3rem; font-weight:800; color:var(--text-main); display:flex; align-items:center; gap:0.5rem; margin-bottom:0.25rem;">
               ${sec.title} <span style="font-size:0.85rem; color:var(--text-dim); font-weight:400; font-family:var(--font-mono);">(${secProjects.length} projet${secProjects.length > 1 ? 's' : ''})</span>
             </h3>
@@ -121,14 +121,14 @@ document.addEventListener('DOMContentLoaded', () => {
         
         tabBtns.forEach(b => {
           b.classList.remove('active');
-          b.style.background = 'rgba(18, 30, 54, 0.4)';
+          b.style.background = '#ffffff';
           b.style.color = 'var(--text-muted)';
           b.style.borderColor = 'var(--border-color)';
         });
 
         btn.classList.add('active');
         btn.style.background = 'var(--cyan-glow)';
-        btn.style.color = '#060b17';
+        btn.style.color = 'var(--on-accent)';
         btn.style.borderColor = 'var(--cyan-glow)';
 
         renderProjectsBySection(sectionId);
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </h3>
         <div style="display:flex; flex-direction:column; gap:0.75rem;">
           ${cat.items.map(item => `
-            <div style="background:rgba(18, 30, 54, 0.4); border:1px solid var(--border-color); border-radius:8px; padding:0.65rem 0.9rem;">
+            <div style="background:var(--bg-surface-soft); border:1px solid var(--border-color); border-radius:8px; padding:0.65rem 0.9rem;">
               <div style="font-family:var(--font-sans); font-size:0.9rem; font-weight:700; color:var(--text-main); display:flex; align-items:center; gap:0.4rem;">
                 <span style="color:var(--green-glow);">✓</span> ${item.name}
               </div>
@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
     timelineContainer.innerHTML = experienceTimeline.map((item, idx) => `
       <div style="position:relative; padding-left:2.5rem; margin-bottom:2.5rem;">
         <div style="position:absolute; left:0; top:4px; width:12px; height:12px; border-radius:50%; background:var(--cyan-glow); border:2px solid var(--bg-primary);"></div>
-        ${idx !== experienceTimeline.length - 1 ? '<div style="position:absolute; left:5px; top:18px; bottom:-30px; width:2px; background:rgba(0,240,255,0.15);"></div>' : ''}
+        ${idx !== experienceTimeline.length - 1 ? '<div style="position:absolute; left:5px; top:18px; bottom:-30px; width:2px; background:rgba(15,41,74,0.2);"></div>' : ''}
         
         <div style="font-family:var(--font-mono); font-size:0.8rem; color:var(--cyan-glow); margin-bottom:0.25rem; font-weight:600;">${item.period}</div>
         <h3 style="font-size:1.2rem; font-weight:700; color:var(--text-main);">${item.role} <span style="color:var(--text-muted); font-size:0.95rem; font-weight:400;">@ ${item.company}</span></h3>
@@ -216,12 +216,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (data.success) {
           btn.textContent = '✓ MESSAGE TRANSMIS À FATIMA (REÇU SUR GMAIL) !';
           btn.style.background = 'var(--green-glow)';
-          btn.style.color = '#060b17';
+          btn.style.borderColor = 'var(--green-glow)';
+          btn.style.color = '#ffffff';
           contactForm.reset();
 
           setTimeout(() => {
             btn.textContent = originalText;
             btn.style.background = '';
+            btn.style.borderColor = '';
             btn.style.color = '';
             btn.disabled = false;
           }, 4000);
