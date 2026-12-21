@@ -1,4 +1,4 @@
-import{e as i,p as L}from"./projectsData-0202da5d.js";const m=a=>`/Fatima_Elkhadiri_Portfolio/projects/${a}.html`,c=a=>`/Fatima_Elkhadiri_Portfolio/${a.replace(/^\//,"")}`,k=a=>{if(!a)return!1;const d=a.toLowerCase();return d.endsWith(".mp4")||d.endsWith(".webm")||d.endsWith(".ogg")},E=a=>k(a.url)?`<video id="project-main-media" controls autoplay loop muted>
+import{e as i,p as L}from"./projectsData-cbfd2a26.js";const m=a=>`/Fatima_Elkhadiri_Portfolio/projects/${a}.html`,c=a=>`/Fatima_Elkhadiri_Portfolio/${a.replace(/^\//,"")}`,k=a=>{if(!a)return!1;const d=a.toLowerCase();return d.endsWith(".mp4")||d.endsWith(".webm")||d.endsWith(".ogg")},E=a=>k(a.url)?`<video id="project-main-media" controls autoplay loop muted>
       <source src="${a.url}" type="video/mp4">
       Votre navigateur ne prend pas en charge la lecture de vidéos MP4.
     </video>`:`<img id="project-main-media" src="${a.url}" alt="${a.caption}">`;document.addEventListener("DOMContentLoaded",()=>{var h,$;const a=document.getElementById("project-detail-root");if(!a)return;const d=document.body.dataset.projectId,s=i.findIndex(e=>e.id===d);if(s===-1){a.innerHTML=`
@@ -99,7 +99,7 @@ import{e as i,p as L}from"./projectsData-0202da5d.js";const m=a=>`/Fatima_Elkhad
             ${r.map((e,n)=>`
               <button type="button" class="project-gallery-thumb ${n===0?"active":""}" data-idx="${n}" aria-label="Voir le média ${n+1}">
                 ${k(e.url)?`
-                  <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:rgba(0,240,255,0.12); color:var(--cyan-glow); font-size:1.35rem;">▶</div>
+                  <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:var(--cyan-subtle); color:var(--cyan-glow); font-size:1.35rem;">▶</div>
                 `:`
                   <img src="${e.url}" alt="${e.caption}">
                 `}
@@ -186,4 +186,4 @@ import{e as i,p as L}from"./projectsData-0202da5d.js";const m=a=>`/Fatima_Elkhad
       `:""}
     </section>
   `;const p=e=>{l=(e+r.length)%r.length;const n=r[l],A=document.getElementById("project-media-viewport"),w=document.getElementById("project-gallery-caption"),x=document.getElementById("gallery-counter");if(A){const f=document.getElementById("project-main-media");f&&(f.outerHTML=E(n))}w&&(w.textContent=`📌 ${n.caption}`),x&&(x.textContent=`${l+1} / ${r.length}`),document.querySelectorAll(".project-gallery-thumb").forEach((f,I)=>{f.classList.toggle("active",I===l)})};r.length>1&&((h=document.getElementById("gallery-prev-btn"))==null||h.addEventListener("click",()=>p(l-1)),($=document.getElementById("gallery-next-btn"))==null||$.addEventListener("click",()=>p(l+1)),document.querySelectorAll(".project-gallery-thumb").forEach(e=>{e.addEventListener("click",()=>{const n=parseInt(e.getAttribute("data-idx"),10);p(n)})}),document.addEventListener("keydown",e=>{e.key==="ArrowLeft"&&p(l-1),e.key==="ArrowRight"&&p(l+1)}));const o=document.getElementById("copy-project-link-btn");o&&o.addEventListener("click",async()=>{const e=o.textContent;try{await navigator.clipboard.writeText(window.location.href),o.textContent="✓ Lien copié !",o.style.borderColor="var(--green-glow)",o.style.color="var(--green-glow)"}catch{o.textContent=window.location.href}setTimeout(()=>{o.textContent=e,o.style.borderColor="",o.style.color=""},2500)});const y=document.getElementById("toggle-pdf-preview-btn"),v=document.getElementById("project-pdf-frame");y&&v&&y.addEventListener("click",()=>{const e=v.classList.toggle("open");e&&!v.getAttribute("src")&&v.setAttribute("src",v.getAttribute("data-src")),y.textContent=e?"🙈 Masquer l'aperçu PDF":"👁 Afficher l'aperçu PDF"})});
-//# sourceMappingURL=projectPage-02350fb9.js.map
+//# sourceMappingURL=projectPage-cb4c558e.js.map
